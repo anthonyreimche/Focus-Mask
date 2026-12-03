@@ -40,6 +40,12 @@ describe("the Focus toggle", () => {
     expect(toggleButton().title).toContain("Shift+F");
   });
 
+  it("draws both buttons as the status bar's own", () => {
+    render(<FocusToolbar />);
+    expect(toggleButton().hasAttribute("data-status-button")).toBe(true);
+    expect(optionsButton().hasAttribute("data-status-button")).toBe(true);
+  });
+
   it("follows the shortcut", () => {
     render(<FocusToolbar />);
     act(() => rig.keys[0].handler());
@@ -76,27 +82,43 @@ describe("the options card", () => {
     expect(rig.develop.getState().paramBag).toEqual({});
   });
 
-  it("closes on Escape through the app's Escape stack, and gives the key back", () => {
+  it("gives the sensitivity slider core's full-width label, so the word is never cut off", () => {
     render(<FocusToolbar />);
-    expect(rig.escapeHolders()).toBe(0);
     fireEvent.click(optionsButton());
-    expect(rig.escapeHolders()).toBe(1);
-    act(() => rig.pressEscape());
-    expect(screen.queryByRole("dialog")).toBeNull();
-    expect(rig.escapeHolders()).toBe(0);
+    expect(rig.sliders(screen.getByRole("dialog"))[0].compact).toBeFalsy();
   });
 
-  it("closes on a press outside it, and stays open for one inside", () => {
-    render(
-      <div>
-        <FocusToolbar />
-        <p>canvas</p>
-      </div>,
-    );
+  it("stores a typed sensitivity snapped to its whole-number step", () => {
+    render(<FocusToolbar />);
     fireEvent.click(optionsButton());
-    fireEvent.pointerDown(screen.getByRole("dialog"));
-    expect(screen.queryByRole("dialog")).not.toBeNull();
-    fireEvent.pointerDown(screen.getByText("canvas"));
+    act(() => rig.sliders(screen.getByRole("dialog"))[0].onChange(37.6));
+    expect(rig.settings.get(PREF_KEYS.sensitivity)).toBe(38);
+    expect(viewStore().getState().prefs.sensitivity).toBe(38);
+  });
+
+  it("opens in core's popover, above and lined up with the right of the Focus pair", () => {
+    render(<FocusToolbar />);
+    fireEvent.click(optionsButton());
+    const popover = rig.popover();
+    expect(popover).toMatchObject({ open: true, ariaLabel: "Focus mask options", placement: "top-end", width: 232 });
+    const anchor = popover?.anchor?.current;
+    expect(anchor?.contains(toggleButton())).toBe(true);
+    expect(anchor?.contains(optionsButton())).toBe(true);
+  });
+
+  it("closes when the popover asks, as on Esc or a press outside it", () => {
+    render(<FocusToolbar />);
+    fireEvent.click(optionsButton());
+    expect(optionsButton().getAttribute("aria-expanded")).toBe("true");
+    act(() => rig.popover()?.onClose());
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(optionsButton().getAttribute("aria-expanded")).toBe("false");
+  });
+
+  it("closes from its own button", () => {
+    render(<FocusToolbar />);
+    fireEvent.click(optionsButton());
+    fireEvent.click(optionsButton());
     expect(screen.queryByRole("dialog")).toBeNull();
   });
 });

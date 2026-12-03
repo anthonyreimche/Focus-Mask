@@ -25,7 +25,7 @@ The mask is drawn only on the Develop canvas. It never appears in exports, thumb
 
 While it is off it does no work on the photo. The first time you pause in Develop, Safelight quietly gets it ready in the background, so it appears as soon as you turn it on.
 
-Needs Safelight 3.2.4 or later.
+Needs Safelight 3.2.9 or later.
 
 ## Credits
 

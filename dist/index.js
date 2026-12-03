@@ -7,31 +7,31 @@ function c(e) {
 }
 //#endregion
 //#region src/measure.ts
-var l = 3072, u = .5, ee = .5, d = [.03, .15], f = .06, p = 1.15, te = 1.3, m = .001, h = [.5, 3];
-function ne(e) {
+var l = 3072, u = .5, ee = .5, d = [.03, .15], f = .06, te = 1.15, ne = 1.3, re = .001, p = [.5, 3];
+function m(e) {
 	let t = 1 / (1 + .3275911 * Math.abs(e)), n = 1 - ((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - .284496736) * t + .254829592) * t * Math.exp(-e * e);
 	return e < 0 ? -n : n;
 }
-var g = (e) => .5 * (1 + ne(e / Math.SQRT2));
-function _(e) {
+var h = (e) => .5 * (1 + m(e / Math.SQRT2));
+function g(e) {
 	let t = Math.hypot(1, e), n = Math.hypot(2, e);
-	return (g(1 / t) - .5) / (g(1 / n) - .5);
+	return (h(1 / t) - .5) / (h(1 / n) - .5);
 }
-function v(e) {
+function _(e) {
 	let t = Math.min(Math.max(e, 0), 100) / 100;
-	return h[0] + t * (h[1] - h[0]);
+	return p[0] + t * (p[1] - p[0]);
 }
-var y = (e) => _(v(e)) ** 2, b = (p * _(0)) ** 2;
-function x(e) {
-	return m * Math.sqrt((e !== void 0 && Number.isFinite(e) && e > 100 ? e : 100) / 100);
+var v = (e) => g(_(e)) ** 2, y = (te * g(0)) ** 2;
+function b(e) {
+	return re * Math.sqrt((e !== void 0 && Number.isFinite(e) && e > 100 ? e : 100) / 100);
 }
-function S(e, t, n) {
+function x(e, t, n) {
 	let r = Array.from({ length: 2 * n + 1 }, (r, i) => Math.exp(-(((i - n) * t) ** 2) / (2 * e * e))), i = r.reduce((e, t) => e + t, 0);
 	return r.map((e) => e / i);
 }
 //#endregion
 //#region src/prefs.ts
-var C = {
+var S = {
 	green: {
 		label: "Green",
 		rgb: [
@@ -72,64 +72,64 @@ var C = {
 			1
 		]
 	}
-}, w = {
+}, C = {
 	sensitivity: "sensitivity",
 	style: "style",
 	colour: "colour"
-}, T = {
+}, w = {
 	sensitivity: 40,
 	style: "tint",
 	colour: "green"
-}, E = {
+}, T = {
 	tint: "Tint",
 	edges: "Edges"
-}, D = (e) => e === "tint" || e === "edges", re = (e) => typeof e == "string" && Object.hasOwn(C, e);
-function O(e) {
-	let t = e.get(w.sensitivity, T.sensitivity), n = e.get(w.style, T.style), r = e.get(w.colour, T.colour);
+}, E = (e) => e === "tint" || e === "edges", D = (e) => typeof e == "string" && Object.hasOwn(S, e), O = (e) => Math.round(Math.min(Math.max(e, 0), 100));
+function k(e) {
+	let t = e.get(C.sensitivity, w.sensitivity), n = e.get(C.style, w.style), r = e.get(C.colour, w.colour);
 	return {
-		sensitivity: typeof t == "number" && Number.isFinite(t) ? Math.min(Math.max(t, 0), 100) : T.sensitivity,
-		style: D(n) ? n : T.style,
-		colour: re(r) ? r : T.colour
+		sensitivity: typeof t == "number" && Number.isFinite(t) ? O(t) : w.sensitivity,
+		style: E(n) ? n : w.style,
+		colour: D(r) ? r : w.colour
 	};
 }
-var k = [
+var ie = [
 	{
-		key: w.sensitivity,
+		key: C.sensitivity,
 		label: "Sensitivity",
 		hint: "Higher lets slightly soft detail count as in focus.",
 		type: "number",
-		default: T.sensitivity,
+		default: w.sensitivity,
 		min: 0,
 		max: 100,
 		step: 1
 	},
 	{
-		key: w.style,
+		key: C.style,
 		label: "Style",
 		type: "select",
-		default: T.style,
-		options: Object.keys(E).map((e) => ({
+		default: w.style,
+		options: Object.keys(T).map((e) => ({
 			value: e,
-			label: E[e]
+			label: T[e]
 		}))
 	},
 	{
-		key: w.colour,
+		key: C.colour,
 		label: "Colour",
 		type: "select",
-		default: T.colour,
-		options: Object.keys(C).map((e) => ({
+		default: w.colour,
+		options: Object.keys(S).map((e) => ({
 			value: e,
-			label: C[e].label
+			label: S[e].label
 		}))
 	}
 ], A, j;
-function ie(e) {
+function M(e) {
 	j = e, A = e.react;
 }
 //#endregion
 //#region src/glsl.ts
-function ae(e) {
+function N(e) {
 	let t = e.toPrecision(10);
 	if (/e/i.test(t)) {
 		let [e, n] = t.split(/e/i);
@@ -137,43 +137,43 @@ function ae(e) {
 	}
 	return t.includes(".") ? t.replace(/0+$/, "").replace(/\.$/, ".0") : `${t}.0`;
 }
-var M = ae;
-function oe(e) {
-	return `float fmTexelsPerRef() { return max(max(1.0 / uTexel.x, 1.0 / uTexel.y) / ${M(e)}, 1.0); }`;
+var P = N;
+function ae(e) {
+	return `float fmTexelsPerRef() { return max(max(1.0 / uTexel.x, 1.0 / uTexel.y) / ${P(e)}, 1.0); }`;
 }
-var se = "vec3 fmLin = sign(c) * srgbToLinear(abs(c));\nc = vec3(sqrt(max(luma(fmLin), 0.0)), 0.0, 0.0);", N = (e, t) => M(e - t);
-function P(e, t) {
-	let n = S(1, u, 12), r = S(2, u, 12), i = [
-		`vec2 fmStep = ${e === "x" ? "vec2(uTexel.x, 0.0)" : "vec2(0.0, uTexel.y)"} * (fmTexelsPerRef() * ${M(u)});`,
+var oe = "vec3 fmLin = sign(c) * srgbToLinear(abs(c));\nc = vec3(sqrt(max(luma(fmLin), 0.0)), 0.0, 0.0);", F = (e, t) => P(e - t);
+function I(e, t) {
+	let n = x(1, u, 12), r = x(2, u, 12), i = [
+		`vec2 fmStep = ${e === "x" ? "vec2(uTexel.x, 0.0)" : "vec2(0.0, uTexel.y)"} * (fmTexelsPerRef() * ${P(u)});`,
 		"float fmFine = 0.0;",
 		"float fmCoarse = 0.0;",
 		"vec2 fmTap;"
 	];
 	for (let e = 0; e < n.length; e++) {
-		let a = `readPrev(vUv + ${N(e, 12)} * fmStep)`;
-		i.push(t ? `fmTap = vec2(${a}.r);` : `fmTap = ${a}.rg;`), i.push(`fmFine += ${M(n[e])} * fmTap.x;`, `fmCoarse += ${M(r[e])} * fmTap.y;`);
+		let a = `readPrev(vUv + ${F(e, 12)} * fmStep)`;
+		i.push(t ? `fmTap = vec2(${a}.r);` : `fmTap = ${a}.rg;`), i.push(`fmFine += ${P(n[e])} * fmTap.x;`, `fmCoarse += ${P(r[e])} * fmTap.y;`);
 	}
 	return i.push("c = vec3(fmFine, fmCoarse, 0.0);"), i.join("\n");
 }
-function ce() {
-	return `vec2 fmDx = vec2(uTexel.x, 0.0) * (fmTexelsPerRef() * ${M(1)});
-vec2 fmDy = vec2(0.0, uTexel.y) * (fmTexelsPerRef() * ${M(1)});
+function se() {
+	return `vec2 fmDx = vec2(uTexel.x, 0.0) * (fmTexelsPerRef() * ${P(1)});
+vec2 fmDy = vec2(0.0, uTexel.y) * (fmTexelsPerRef() * ${P(1)});
 vec2 fmGx = 0.5 * (readPrev(vUv + fmDx).rg - readPrev(vUv - fmDx).rg);
 vec2 fmGy = 0.5 * (readPrev(vUv + fmDy).rg - readPrev(vUv - fmDy).rg);
 float fmFine2 = fmGx.x * fmGx.x + fmGy.x * fmGy.x;
 float fmCoarse2 = fmGx.y * fmGx.y + fmGy.y * fmGy.y;
 float fmR2 = fmFine2 / max(fmCoarse2, 1e-20);
 float fmWeight = smoothstep(${o}, 2.0 * ${o}, sqrt(fmCoarse2))
-  * smoothstep(${a} * ${M(1 - f)}, ${a} * ${M(1 + f)}, fmR2)
-  * (1.0 - smoothstep(${M(b)}, ${M(b * te)}, fmR2));
+  * smoothstep(${a} * ${P(1 - f)}, ${a} * ${P(1 + f)}, fmR2)
+  * (1.0 - smoothstep(${P(y)}, ${P(y * ne)}, fmR2));
 c = vec3(fmWeight, fmWeight, 0.0);`;
 }
-function F(e) {
-	let t = S(4, 1, 12), n = [`vec2 fmStep = ${e === "x" ? "vec2(uTexel.x, 0.0)" : "vec2(0.0, uTexel.y)"} * (fmTexelsPerRef() * ${M(1)});`, "float fmSpread = 0.0;"];
-	for (let e = 0; e < t.length; e++) n.push(`fmSpread += ${M(t[e])} * readPrev(vUv + ${N(e, 12)} * fmStep).g;`);
+function L(e) {
+	let t = x(4, 1, 12), n = [`vec2 fmStep = ${e === "x" ? "vec2(uTexel.x, 0.0)" : "vec2(0.0, uTexel.y)"} * (fmTexelsPerRef() * ${P(1)});`, "float fmSpread = 0.0;"];
+	for (let e = 0; e < t.length; e++) n.push(`fmSpread += ${P(t[e])} * readPrev(vUv + ${F(e, 12)} * fmStep).g;`);
 	return n.push("c = vec3(c.r, fmSpread, 0.0);"), n.join("\n");
 }
-var I = [
+var R = [
 	-1,
 	0,
 	1
@@ -182,25 +182,25 @@ var I = [
 	0,
 	1
 ].map((t) => [t, e]));
-function L(e = t) {
-	let n = c(e), r = I.map(([e, t]) => `  fmEdge = max(fmEdge, textureLod(${n}, srcUv + fmFoot * vec2(${M(e)}, ${M(t)}), 0.0).r);`);
+function z(e = t) {
+	let n = c(e), r = R.map(([e, t]) => `  fmEdge = max(fmEdge, textureLod(${n}, srcUv + fmFoot * vec2(${P(e)}, ${P(t)}), 0.0).r);`);
 	return [
-		`if (${i}.a > ${M(.5)}) {`,
+		`if (${i}.a > ${P(.5)}) {`,
 		"  vec2 fmFoot = fwidth(srcUv) * (1.0 / 3.0);",
 		"  float fmEdge = 0.0;",
 		...r,
-		`  float fmAlpha = ${i}.a > ${M(1.5)}`,
+		`  float fmAlpha = ${i}.a > ${P(1.5)}`,
 		"    ? clamp(fmEdge, 0.0, 1.0)",
-		`    : ${M(ee)} * smoothstep(${M(d[0])}, ${M(d[1])}, textureLod(${n}, srcUv, 0.0).g);`,
+		`    : ${P(ee)} * smoothstep(${P(d[0])}, ${P(d[1])}, textureLod(${n}, srcUv, 0.0).g);`,
 		`  if (fmAlpha > 0.0) c = mix(c, ${i}.rgb, fmAlpha);`,
 		"}"
 	].join("\n");
 }
 //#endregion
 //#region src/stage.ts
-var R = 1e3;
-function z(e = l, n = t) {
-	let r = oe(e), s = (e, t = {}) => ({
+var B = 1e3;
+function V(e = l, n = t) {
+	let r = ae(e), s = (e, t = {}) => ({
 		glsl: e,
 		helpers: r,
 		...t
@@ -209,11 +209,11 @@ function z(e = l, n = t) {
 		id: n,
 		name: "Focus Mask",
 		phase: "output-encode",
-		priority: R,
+		priority: B,
 		space: { encoding: "perceptual" },
 		viewOnly: !0,
 		presetScope: "per-image",
-		glsl: L(n),
+		glsl: z(n),
 		uniforms: [{
 			key: i,
 			glslType: "vec4",
@@ -225,189 +225,153 @@ function z(e = l, n = t) {
 			]
 		}],
 		passes: [
-			s(se),
-			s(P("x", !0)),
-			s(P("y", !1)),
-			s(ce(), { uniforms: [{
+			s(oe),
+			s(I("x", !0)),
+			s(I("y", !1)),
+			s(se(), { uniforms: [{
 				key: a,
 				glslType: "float",
-				default: y(40)
+				default: v(40)
 			}, {
 				key: o,
 				glslType: "float",
-				default: x(void 0)
+				default: b(void 0)
 			}] }),
-			s(F("x")),
-			s(F("y"))
+			s(L("x")),
+			s(L("y"))
 		]
 	};
 }
 //#endregion
 //#region src/view.ts
-function B(e, t) {
+function H(e, t) {
 	return {
-		[s(i)]: [...C[e.colour].rgb, e.style === "edges" ? 2 : 1],
-		[s(a)]: y(e.sensitivity),
-		[s(o)]: x(t)
+		[s(i)]: [...S[e.colour].rgb, e.style === "edges" ? 2 : 1],
+		[s(a)]: v(e.sensitivity),
+		[s(o)]: b(t)
 	};
 }
-var V = null, H = [];
-function U() {
-	if (!V) throw Error("[focus-mask] viewStore() called before activate()");
-	return V;
+var U = null, W = [];
+function G() {
+	if (!U) throw Error("[focus-mask] viewStore() called before activate()");
+	return U;
 }
-function W() {
+function ce() {
 	let e = j.stores.useDevelopStore.getState().photoId;
 	return e ? j.stores.useCatalogStore.getState().photos.find((t) => t.id === e) : void 0;
 }
-var G = "null";
-function K() {
-	let { on: e, prefs: t } = U().getState(), n = e ? B(t, W()?.exif.iso) : null, r = JSON.stringify(n);
-	r !== G && (G = r, j.develop.setViewValues(n));
+var K = "null";
+function q() {
+	let { on: e, prefs: t } = G().getState(), n = e ? H(t, ce()?.exif.iso) : null, r = JSON.stringify(n);
+	r !== K && (K = r, j.develop.setViewValues(n));
 }
-var q = 2e3, J = null, Y = null;
+var J = 2e3, Y = null, X = null;
 function le(e) {
 	if (typeof requestIdleCallback == "function") {
-		let t = requestIdleCallback(e, { timeout: q });
+		let t = requestIdleCallback(e, { timeout: J });
 		return () => cancelIdleCallback(t);
 	}
-	let t = setTimeout(e, q);
+	let t = setTimeout(e, J);
 	return () => clearTimeout(t);
 }
-function X() {
+function Z() {
 	let e = j.stores.useDevelopStore.getState().photoId;
-	!Y && e && e !== J && Z() && (Y = le(() => {
-		Y = null;
+	!X && e && e !== Y && Q() && (X = le(() => {
+		X = null;
 		let e = j.stores.useDevelopStore.getState().photoId;
-		e && Z() && (J = e, U().getState().on || j.develop.prewarmStages());
+		e && Q() && (Y = e, G().getState().on || j.develop.prewarmStages());
 	}));
 }
 function ue() {
-	G = "null", V = j.stores.create((e, t) => ({
+	K = "null", U = j.stores.create((e, t) => ({
 		on: !1,
-		prefs: O(j.settings),
+		prefs: k(j.settings),
 		toggle: () => e({ on: !t().on })
 	}));
-	let e = V;
-	H = [
-		e.subscribe(K),
-		j.settings.onChange(() => e.setState({ prefs: O(j.settings) })),
+	let e = U;
+	W = [
+		e.subscribe(q),
+		j.settings.onChange(() => e.setState({ prefs: k(j.settings) })),
 		j.stores.useDevelopStore.subscribe((t, n) => {
-			t.photoId !== n.photoId && (e.getState().on && K(), X());
+			t.photoId !== n.photoId && (e.getState().on && q(), Z());
 		}),
 		j.stores.useUIStore.subscribe((e, t) => {
-			e.activeModule !== t.activeModule && X();
+			e.activeModule !== t.activeModule && Z();
 		}),
 		j.stores.useCatalogStore.subscribe((t, n) => {
-			t.photos !== n.photos && e.getState().on && K();
+			t.photos !== n.photos && e.getState().on && q();
 		})
-	], X();
+	], Z();
 }
 function de() {
-	for (let e of H) e();
-	H = [], Y?.(), Y = null, J = null, V?.getState().on && j.develop.setViewValues(null), V = null, G = "null";
+	for (let e of W) e();
+	W = [], X?.(), X = null, Y = null, U?.getState().on && j.develop.setViewValues(null), U = null, K = "null";
 }
-function Z() {
+function Q() {
 	return j.navigation.current() === "develop" && !!j.stores.useDevelopStore.getState().photoId;
 }
 //#endregion
 //#region src/Toolbar.tsx
-function Q(e) {
-	let [t, n] = A.useState(!1), { tokens: r } = j.ui, i = e.pressed === !0 || e.expanded === !0 || t;
-	return /* @__PURE__ */ A.createElement("button", {
-		type: "button",
-		onClick: e.onClick,
-		onMouseEnter: () => n(!0),
-		onMouseLeave: () => n(!1),
-		title: e.title,
-		"aria-label": e.label,
-		"aria-pressed": e.pressed,
-		"aria-expanded": e.expanded,
-		style: {
-			fontSize: 10,
-			color: i ? r.textPrimary : r.textMuted
-		}
-	}, e.children);
-}
-function fe(e) {
-	let { Field: t, SegmentedControl: n, Select: r, Stack: i, tokens: a } = j.ui, { Slider: o } = j.components, s = U()((e) => e.prefs), c = A.useRef(null), { onClose: l } = e;
-	return A.useEffect(() => {
-		let e = (e) => {
-			let t = c.current?.parentElement;
-			t && e.target instanceof Node && !t.contains(e.target) && l();
-		};
-		document.addEventListener("pointerdown", e, !0);
-		let t = j.ui.onEscape(l);
-		return () => {
-			document.removeEventListener("pointerdown", e, !0), t();
-		};
-	}, [l]), /* @__PURE__ */ A.createElement("div", {
-		ref: c,
-		role: "dialog",
-		"aria-label": "Focus mask options",
-		style: {
-			position: "absolute",
-			bottom: "calc(100% + 8px)",
-			right: 0,
-			width: 232,
-			zIndex: 60,
-			padding: 10,
-			borderRadius: 6,
-			border: `1px solid ${a.border}`,
-			background: a.surface2,
-			color: a.textPrimary,
-			boxShadow: "0 6px 20px rgba(0, 0, 0, 0.35)"
-		}
-	}, /* @__PURE__ */ A.createElement(i, { gap: 8 }, /* @__PURE__ */ A.createElement(o, {
+function fe() {
+	let { Field: e, SegmentedControl: t, Select: n, Stack: r } = j.ui, { Slider: i } = j.components, a = G()((e) => e.prefs);
+	return /* @__PURE__ */ A.createElement(r, { gap: 8 }, /* @__PURE__ */ A.createElement(i, {
 		label: "Sensitivity",
-		value: s.sensitivity,
+		value: a.sensitivity,
 		min: 0,
 		max: 100,
 		step: 1,
 		defaultValue: 40,
-		compact: !0,
-		onChange: (e) => j.settings.set(w.sensitivity, e)
-	}), /* @__PURE__ */ A.createElement(t, { label: "Style" }, /* @__PURE__ */ A.createElement(n, {
-		value: s.style,
-		onChange: (e) => j.settings.set(w.style, e),
-		options: Object.keys(E).map((e) => ({
+		onChange: (e) => j.settings.set(C.sensitivity, O(e))
+	}), /* @__PURE__ */ A.createElement(e, { label: "Style" }, /* @__PURE__ */ A.createElement(t, {
+		value: a.style,
+		onChange: (e) => j.settings.set(C.style, e),
+		options: Object.keys(T).map((e) => ({
 			value: e,
-			label: E[e]
+			label: T[e]
 		}))
-	})), /* @__PURE__ */ A.createElement(t, { label: "Colour" }, /* @__PURE__ */ A.createElement(r, {
-		value: s.colour,
+	})), /* @__PURE__ */ A.createElement(e, { label: "Colour" }, /* @__PURE__ */ A.createElement(n, {
+		value: a.colour,
 		ariaLabel: "Highlight colour",
-		onChange: (e) => j.settings.set(w.colour, e),
-		options: Object.keys(C).map((e) => ({
+		onChange: (e) => j.settings.set(C.colour, e),
+		options: Object.keys(S).map((e) => ({
 			value: e,
-			label: C[e].label
+			label: S[e].label
 		}))
-	}))));
+	})));
 }
 function pe() {
-	let e = U(), t = e((e) => e.on), r = e((e) => e.toggle), [i, a] = A.useState(!1), o = A.useCallback(() => a(!1), []), s = j.keybindings.getBinding(n);
-	return /* @__PURE__ */ A.createElement("span", { style: {
-		position: "relative",
-		display: "inline-flex",
-		alignItems: "center",
-		gap: 3
-	} }, /* @__PURE__ */ A.createElement(Q, {
+	let e = G(), t = e((e) => e.on), r = e((e) => e.toggle), [i, a] = A.useState(!1), o = A.useCallback(() => a(!1), []), s = A.useRef(null), { StatusButton: c } = j.ui, { Popover: l } = j.components, u = j.keybindings.getBinding(n);
+	return /* @__PURE__ */ A.createElement("span", {
+		ref: s,
+		style: {
+			display: "inline-flex",
+			alignItems: "center",
+			gap: 3
+		}
+	}, /* @__PURE__ */ A.createElement(c, {
 		pressed: t,
 		onClick: r,
-		label: "Toggle focus mask",
-		title: `Focus mask${s ? ` (${s})` : ""}: highlight what is in sharp focus`
-	}, "Focus"), /* @__PURE__ */ A.createElement(Q, {
+		"aria-label": "Toggle focus mask",
+		title: `Focus mask${u ? ` (${u})` : ""}: highlight what is in sharp focus`
+	}, "Focus"), /* @__PURE__ */ A.createElement(c, {
 		expanded: i,
 		onClick: () => a(!i),
-		label: "Focus mask options",
+		"aria-label": "Focus mask options",
 		title: "Focus mask options"
-	}, "▾"), i && /* @__PURE__ */ A.createElement(fe, { onClose: o }));
+	}, "▾"), /* @__PURE__ */ A.createElement(l, {
+		open: i,
+		onClose: o,
+		ariaLabel: "Focus mask options",
+		anchor: s,
+		placement: "top-end",
+		width: 232
+	}, /* @__PURE__ */ A.createElement(fe, null)));
 }
 //#endregion
 //#region src/index.tsx
 var $ = null;
 function me(e) {
-	ie(e), ue(), $ = e, e.registerProcessingStage(z()), e.registerSlot({
+	M(e), ue(), $ = e, e.registerProcessingStage(V()), e.registerSlot({
 		id: r,
 		slot: "develop-toolbar",
 		component: pe
@@ -417,11 +381,11 @@ function me(e) {
 		category: "Develop",
 		defaultCombo: "Shift+F",
 		handler: () => {
-			Z() && U().getState().toggle();
+			Q() && G().getState().toggle();
 		}
 	}), e.registerSettings({
 		title: "Focus Mask",
-		fields: k,
+		fields: ie,
 		keywords: [
 			"focus",
 			"peaking",

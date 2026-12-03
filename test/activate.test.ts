@@ -55,14 +55,14 @@ describe("activate", () => {
 });
 
 describe("the manifest", () => {
-  it("names the contributions' id and needs the build with view-only stages", () => {
+  it("names the contributions' id and needs the build with the status bar's button and popover", () => {
     expect(EXTENSION_ID).toBe(manifest.id);
     expect(STAGE_ID.startsWith(`${manifest.id}.`)).toBe(true);
-    expect(manifest.minAppVersion).toBe("3.2.8");
+    expect(manifest.minAppVersion).toBe("3.2.9");
   });
 
   it("says the same version as package.json", () => {
-    expect(manifest.version).toBe("1.0.1");
+    expect(manifest.version).toBe("1.0.2");
     expect(pkg.version).toBe(manifest.version);
   });
 });

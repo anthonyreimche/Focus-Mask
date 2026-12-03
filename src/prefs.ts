@@ -33,6 +33,9 @@ export const STYLE_LABELS: Readonly<Record<Style, string>> = { tint: "Tint", edg
 const isStyle = (v: unknown): v is Style => v === "tint" || v === "edges";
 const isColour = (v: unknown): v is ColourId => typeof v === "string" && Object.hasOwn(COLOURS, v);
 
+/** A sensitivity held to 0 to 100 and snapped to its whole-number step. */
+export const snapSensitivity = (v: number): number => Math.round(Math.min(Math.max(v, 0), 100));
+
 /** The stored preferences, each one that is missing or malformed at its default. */
 export function readPrefs(settings: SafelightAPI["settings"]): Prefs {
   const sensitivity: unknown = settings.get(PREF_KEYS.sensitivity, DEFAULT_PREFS.sensitivity);
@@ -40,9 +43,7 @@ export function readPrefs(settings: SafelightAPI["settings"]): Prefs {
   const colour: unknown = settings.get(PREF_KEYS.colour, DEFAULT_PREFS.colour);
   return {
     sensitivity:
-      typeof sensitivity === "number" && Number.isFinite(sensitivity)
-        ? Math.min(Math.max(sensitivity, 0), 100)
-        : DEFAULT_PREFS.sensitivity,
+      typeof sensitivity === "number" && Number.isFinite(sensitivity) ? snapSensitivity(sensitivity) : DEFAULT_PREFS.sensitivity,
     style: isStyle(style) ? style : DEFAULT_PREFS.style,
     colour: isColour(colour) ? colour : DEFAULT_PREFS.colour,
   };

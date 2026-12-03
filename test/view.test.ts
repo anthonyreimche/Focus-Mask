@@ -91,4 +91,11 @@ describe("stored preferences", () => {
     rig.api.settings.set(PREF_KEYS.sensitivity, 140);
     expect(readPrefs(rig.api.settings).sensitivity).toBe(100);
   });
+
+  it("snap the sensitivity to its whole-number step", () => {
+    rig.api.settings.set(PREF_KEYS.sensitivity, 37.6);
+    expect(readPrefs(rig.api.settings).sensitivity).toBe(38);
+    rig.api.settings.set(PREF_KEYS.sensitivity, 99.7);
+    expect(readPrefs(rig.api.settings).sensitivity).toBe(100);
+  });
 });
