@@ -46,6 +46,15 @@ describe("the Focus toggle", () => {
     expect(optionsButton().hasAttribute("data-status-button")).toBe(true);
   });
 
+  it("sits beside its ▾ with hit boxes that touch, as core spaces its status words", () => {
+    render(<FocusToolbar />);
+    // Each status word's hit box overhangs its layout box by 4 px a side, so two
+    // touch, and never overlap, 8 px apart: core's Fit and zoom stops (gap-2).
+    const pair = toggleButton().parentElement;
+    expect(pair?.contains(optionsButton())).toBe(true);
+    expect(pair?.style.gap).toBe("8px");
+  });
+
   it("follows the shortcut", () => {
     render(<FocusToolbar />);
     act(() => rig.keys[0].handler());

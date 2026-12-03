@@ -312,7 +312,8 @@ function Q() {
 }
 //#endregion
 //#region src/Toolbar.tsx
-function fe() {
+var fe = 8;
+function pe() {
 	let { Field: e, SegmentedControl: t, Select: n, Stack: r } = j.ui, { Slider: i } = j.components, a = G()((e) => e.prefs);
 	return /* @__PURE__ */ A.createElement(r, { gap: 8 }, /* @__PURE__ */ A.createElement(i, {
 		label: "Sensitivity",
@@ -339,14 +340,14 @@ function fe() {
 		}))
 	})));
 }
-function pe() {
+function me() {
 	let e = G(), t = e((e) => e.on), r = e((e) => e.toggle), [i, a] = A.useState(!1), o = A.useCallback(() => a(!1), []), s = A.useRef(null), { StatusButton: c } = j.ui, { Popover: l } = j.components, u = j.keybindings.getBinding(n);
 	return /* @__PURE__ */ A.createElement("span", {
 		ref: s,
 		style: {
 			display: "inline-flex",
 			alignItems: "center",
-			gap: 3
+			gap: fe
 		}
 	}, /* @__PURE__ */ A.createElement(c, {
 		pressed: t,
@@ -365,16 +366,16 @@ function pe() {
 		anchor: s,
 		placement: "top-end",
 		width: 232
-	}, /* @__PURE__ */ A.createElement(fe, null)));
+	}, /* @__PURE__ */ A.createElement(pe, null)));
 }
 //#endregion
 //#region src/index.tsx
 var $ = null;
-function me(e) {
+function he(e) {
 	M(e), ue(), $ = e, e.registerProcessingStage(V()), e.registerSlot({
 		id: r,
 		slot: "develop-toolbar",
-		component: pe
+		component: me
 	}), e.registerKeybinding({
 		id: n,
 		label: "Focus mask",
@@ -393,7 +394,7 @@ function me(e) {
 		]
 	});
 }
-function he() {
+function ge() {
 	let e = $;
 	if (e) {
 		$ = null;
@@ -405,6 +406,6 @@ function he() {
 	}
 }
 //#endregion
-export { e as EXTENSION_ID, me as activate, he as deactivate };
+export { e as EXTENSION_ID, he as activate, ge as deactivate };
 
 //# sourceMappingURL=index.js.map

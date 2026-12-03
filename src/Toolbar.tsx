@@ -8,6 +8,10 @@ import { DEFAULT_SENSITIVITY } from "./measure";
 import { COLOURS, PREF_KEYS, STYLE_LABELS, snapSensitivity, type ColourId, type Style } from "./prefs";
 import { viewStore } from "./view";
 
+// A StatusButton's hit box overhangs it by 4 px a side, so two of them touch,
+// without overlapping, at core's own status-bar spacing.
+const STATUS_GAP = 8;
+
 function Options() {
   const { Field, SegmentedControl, Select, Stack } = api.ui;
   const { Slider } = api.components;
@@ -53,7 +57,7 @@ export function FocusToolbar() {
   const { Popover } = api.components;
   const combo = api.keybindings.getBinding(TOGGLE_ACTION);
   return (
-    <span ref={pair} style={{ display: "inline-flex", alignItems: "center", gap: 3 }}>
+    <span ref={pair} style={{ display: "inline-flex", alignItems: "center", gap: STATUS_GAP }}>
       <StatusButton
         pressed={on}
         onClick={toggle}

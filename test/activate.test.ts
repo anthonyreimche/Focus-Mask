@@ -62,7 +62,7 @@ describe("the manifest", () => {
   });
 
   it("says the same version as package.json", () => {
-    expect(manifest.version).toBe("1.0.2");
+    expect(manifest.version).toBe("1.0.3");
     expect(pkg.version).toBe(manifest.version);
   });
 });
