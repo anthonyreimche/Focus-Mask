@@ -25,7 +25,11 @@ The mask is drawn only on the Develop canvas. It never appears in exports, thumb
 
 While it is off it does no work on the photo. The first time you pause in Develop, Safelight quietly gets it ready in the background, so it appears as soon as you turn it on.
 
-Needs Safelight 3.2.9 or later.
+Needs Safelight 3.2.11 or later.
+
+## Languages
+
+From 1.1.0, on Safelight 3.2.11 or newer, the Focus toggle, its options and Preferences ▸ Focus Mask follow Safelight's language: English, French, German, Simplified Chinese and Traditional Chinese. The translations are in `locales/`, keyed by the English text.
 
 ## Credits
 

@@ -1,0 +1,21 @@
+{
+  "Focus Mask": "Masque de mise au point",
+  "Focus mask": "Masque de mise au point",
+  "Sensitivity": "Sensibilité",
+  "Higher lets slightly soft detail count as in focus.": "Plus la valeur est élevée, plus les détails légèrement flous comptent comme nets.",
+  "Style": "Style",
+  "Tint": "Coloration",
+  "Edges": "Contours",
+  "Colour": "Couleur",
+  "Green": "Vert",
+  "Red": "Rouge",
+  "Yellow": "Jaune",
+  "Cyan": "Cyan",
+  "White": "Blanc",
+  "Highlight colour": "Couleur de surbrillance",
+  "Toggle focus mask": "Activer ou désactiver le masque de mise au point",
+  "Focus mask ({combo}): highlight what is in sharp focus": "Masque de mise au point ({combo}) : met en évidence les zones nettes",
+  "Focus mask: highlight what is in sharp focus": "Masque de mise au point : met en évidence les zones nettes",
+  "Focus": "Mise au point",
+  "Focus mask options": "Options du masque de mise au point"
+}

@@ -16,10 +16,11 @@ function Options() {
   const { Field, SegmentedControl, Select, Stack } = api.ui;
   const { Slider } = api.components;
   const prefs = viewStore()((s) => s.prefs);
+  const t = api.i18n.useT();
   return (
     <Stack gap={8}>
       <Slider
-        label="Sensitivity"
+        label={t("Sensitivity")}
         value={prefs.sensitivity}
         min={0}
         max={100}
@@ -27,19 +28,19 @@ function Options() {
         defaultValue={DEFAULT_SENSITIVITY}
         onChange={(v) => api.settings.set(PREF_KEYS.sensitivity, snapSensitivity(v))}
       />
-      <Field label="Style">
+      <Field label={t("Style")}>
         <SegmentedControl
           value={prefs.style}
           onChange={(v) => api.settings.set(PREF_KEYS.style, v)}
-          options={(Object.keys(STYLE_LABELS) as Style[]).map((value) => ({ value, label: STYLE_LABELS[value] }))}
+          options={(Object.keys(STYLE_LABELS) as Style[]).map((value) => ({ value, label: t(STYLE_LABELS[value]) }))}
         />
       </Field>
-      <Field label="Colour">
+      <Field label={t("Colour")}>
         <Select
           value={prefs.colour}
-          ariaLabel="Highlight colour"
+          ariaLabel={t("Highlight colour")}
           onChange={(v) => api.settings.set(PREF_KEYS.colour, v)}
-          options={(Object.keys(COLOURS) as ColourId[]).map((value) => ({ value, label: COLOURS[value].label }))}
+          options={(Object.keys(COLOURS) as ColourId[]).map((value) => ({ value, label: t(COLOURS[value].label) }))}
         />
       </Field>
     </Stack>
@@ -56,20 +57,30 @@ export function FocusToolbar() {
   const { StatusButton } = api.ui;
   const { Popover } = api.components;
   const combo = api.keybindings.getBinding(TOGGLE_ACTION);
+  const t = api.i18n.useT();
   return (
     <span ref={pair} style={{ display: "inline-flex", alignItems: "center", gap: STATUS_GAP }}>
       <StatusButton
         pressed={on}
         onClick={toggle}
-        aria-label="Toggle focus mask"
-        title={`Focus mask${combo ? ` (${combo})` : ""}: highlight what is in sharp focus`}
+        aria-label={t("Toggle focus mask")}
+        title={
+          combo
+            ? t("Focus mask ({combo}): highlight what is in sharp focus", { combo })
+            : t("Focus mask: highlight what is in sharp focus")
+        }
       >
-        Focus
+        {t("Focus")}
       </StatusButton>
-      <StatusButton expanded={open} onClick={() => setOpen(!open)} aria-label="Focus mask options" title="Focus mask options">
+      <StatusButton
+        expanded={open}
+        onClick={() => setOpen(!open)}
+        aria-label={t("Focus mask options")}
+        title={t("Focus mask options")}
+      >
         ▾
       </StatusButton>
-      <Popover open={open} onClose={close} ariaLabel="Focus mask options" anchor={pair} placement="top-end" width={232}>
+      <Popover open={open} onClose={close} ariaLabel={t("Focus mask options")} anchor={pair} placement="top-end" width={232}>
         <Options />
       </Popover>
     </span>

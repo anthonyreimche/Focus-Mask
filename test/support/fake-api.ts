@@ -48,7 +48,7 @@ type Store<T> = UseBoundStore<StoreApi<T>>;
 /** The members of SafelightAPI this fake implements, typed against the real thing. */
 type FakeMembers = Pick<
   SafelightAPI,
-  "version" | "extensionId" | "react" | "registerProcessingStage" | "registerSlot" | "registerKeybinding" | "registerSettings" | "unregisterProcessingStage"
+  "version" | "extensionId" | "react" | "registerProcessingStage" | "registerSlot" | "registerKeybinding" | "registerSettings" | "unregisterProcessingStage" | "i18n"
 > & {
   settings: SafelightAPI["settings"];
   keybindings: Pick<SafelightAPI["keybindings"], "getBinding">;
@@ -84,13 +84,24 @@ export interface Rig {
   commits: string[];
   /** The latest props of each slider drawn in `root`, in document order. */
   sliders(root: ParentNode): SliderProps[];
+  /** Every key the extension asked api.i18n for, in any language. */
+  asked: Set<string>;
 }
+
+/** Fills `{name}` placeholders the way core does; plural forms aren't needed here. */
+const fill = (text: string, values?: Readonly<Record<string, string | number>>): string =>
+  text.replace(/\{(\w+)\}/g, (token, name: string) => (values?.[name] === undefined ? token : String(values[name])));
 
 export function photo(id: string, iso?: number): CatalogPhoto {
   return { id, filename: `${id}.NEF`, exif: iso === undefined ? {} : { iso } } as CatalogPhoto;
 }
 
-export function fakeApi(): Rig {
+export function fakeApi({ language = "en", messages = {} as Record<string, string> } = {}): Rig {
+  const asked = new Set<string>();
+  const t = (key: string, values?: Readonly<Record<string, string | number>>): string => {
+    asked.add(key);
+    return fill(messages[key] ?? key, values);
+  };
   const stages: ProcessingStageContribution[] = [];
   const unregistered: string[] = [];
   const slots: SlotContribution[] = [];
@@ -175,6 +186,13 @@ export function fakeApi(): Rig {
         return () => void settingListeners.delete(cb);
       },
     },
+    i18n: {
+      t,
+      useT: () => t,
+      language: () => language,
+      useLanguage: () => language,
+      onChange: () => () => {},
+    },
     keybindings: { getBinding: (id) => keys.find((k) => k.id === id)?.defaultCombo ?? "" },
     components: { Slider, Popover },
     ui: {
@@ -214,6 +232,7 @@ export function fakeApi(): Rig {
     },
     popover: () => popoverProps,
     commits,
+    asked,
     sliders: (root) =>
       [...root.querySelectorAll("[data-slider]")].map((el) => {
         const props = sliderProps.get(Number(el.getAttribute("data-slider")));

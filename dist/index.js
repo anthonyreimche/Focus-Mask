@@ -7,23 +7,23 @@ function c(e) {
 }
 //#endregion
 //#region src/measure.ts
-var l = 3072, u = .5, ee = .5, d = [.03, .15], f = .06, te = 1.15, ne = 1.3, re = .001, p = [.5, 3];
-function m(e) {
+var l = 3072, u = .5, d = .5, f = [.03, .15], p = .06, ee = 1.15, te = 1.3, ne = .001, m = [.5, 3];
+function re(e) {
 	let t = 1 / (1 + .3275911 * Math.abs(e)), n = 1 - ((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - .284496736) * t + .254829592) * t * Math.exp(-e * e);
 	return e < 0 ? -n : n;
 }
-var h = (e) => .5 * (1 + m(e / Math.SQRT2));
+var h = (e) => .5 * (1 + re(e / Math.SQRT2));
 function g(e) {
 	let t = Math.hypot(1, e), n = Math.hypot(2, e);
 	return (h(1 / t) - .5) / (h(1 / n) - .5);
 }
 function _(e) {
 	let t = Math.min(Math.max(e, 0), 100) / 100;
-	return p[0] + t * (p[1] - p[0]);
+	return m[0] + t * (m[1] - m[0]);
 }
-var v = (e) => g(_(e)) ** 2, y = (te * g(0)) ** 2;
+var v = (e) => g(_(e)) ** 2, y = (ee * g(0)) ** 2;
 function b(e) {
-	return re * Math.sqrt((e !== void 0 && Number.isFinite(e) && e > 100 ? e : 100) / 100);
+	return ne * Math.sqrt((e !== void 0 && Number.isFinite(e) && e > 100 ? e : 100) / 100);
 }
 function x(e, t, n) {
 	let r = Array.from({ length: 2 * n + 1 }, (r, i) => Math.exp(-(((i - n) * t) ** 2) / (2 * e * e))), i = r.reduce((e, t) => e + t, 0);
@@ -83,16 +83,16 @@ var S = {
 }, T = {
 	tint: "Tint",
 	edges: "Edges"
-}, E = (e) => e === "tint" || e === "edges", D = (e) => typeof e == "string" && Object.hasOwn(S, e), O = (e) => Math.round(Math.min(Math.max(e, 0), 100));
-function k(e) {
+}, ie = (e) => e === "tint" || e === "edges", E = (e) => typeof e == "string" && Object.hasOwn(S, e), D = (e) => Math.round(Math.min(Math.max(e, 0), 100));
+function O(e) {
 	let t = e.get(C.sensitivity, w.sensitivity), n = e.get(C.style, w.style), r = e.get(C.colour, w.colour);
 	return {
-		sensitivity: typeof t == "number" && Number.isFinite(t) ? O(t) : w.sensitivity,
-		style: E(n) ? n : w.style,
-		colour: D(r) ? r : w.colour
+		sensitivity: typeof t == "number" && Number.isFinite(t) ? D(t) : w.sensitivity,
+		style: ie(n) ? n : w.style,
+		colour: E(r) ? r : w.colour
 	};
 }
-var ie = [
+var k = [
 	{
 		key: C.sensitivity,
 		label: "Sensitivity",
@@ -124,12 +124,12 @@ var ie = [
 		}))
 	}
 ], A, j;
-function M(e) {
+function ae(e) {
 	j = e, A = e.react;
 }
 //#endregion
 //#region src/glsl.ts
-function N(e) {
+function M(e) {
 	let t = e.toPrecision(10);
 	if (/e/i.test(t)) {
 		let [e, n] = t.split(/e/i);
@@ -137,40 +137,40 @@ function N(e) {
 	}
 	return t.includes(".") ? t.replace(/0+$/, "").replace(/\.$/, ".0") : `${t}.0`;
 }
-var P = N;
-function ae(e) {
-	return `float fmTexelsPerRef() { return max(max(1.0 / uTexel.x, 1.0 / uTexel.y) / ${P(e)}, 1.0); }`;
+var N = M;
+function P(e) {
+	return `float fmTexelsPerRef() { return max(max(1.0 / uTexel.x, 1.0 / uTexel.y) / ${N(e)}, 1.0); }`;
 }
-var oe = "vec3 fmLin = sign(c) * srgbToLinear(abs(c));\nc = vec3(sqrt(max(luma(fmLin), 0.0)), 0.0, 0.0);", F = (e, t) => P(e - t);
+var oe = "vec3 fmLin = sign(c) * srgbToLinear(abs(c));\nc = vec3(sqrt(max(luma(fmLin), 0.0)), 0.0, 0.0);", F = (e, t) => N(e - t);
 function I(e, t) {
 	let n = x(1, u, 12), r = x(2, u, 12), i = [
-		`vec2 fmStep = ${e === "x" ? "vec2(uTexel.x, 0.0)" : "vec2(0.0, uTexel.y)"} * (fmTexelsPerRef() * ${P(u)});`,
+		`vec2 fmStep = ${e === "x" ? "vec2(uTexel.x, 0.0)" : "vec2(0.0, uTexel.y)"} * (fmTexelsPerRef() * ${N(u)});`,
 		"float fmFine = 0.0;",
 		"float fmCoarse = 0.0;",
 		"vec2 fmTap;"
 	];
 	for (let e = 0; e < n.length; e++) {
 		let a = `readPrev(vUv + ${F(e, 12)} * fmStep)`;
-		i.push(t ? `fmTap = vec2(${a}.r);` : `fmTap = ${a}.rg;`), i.push(`fmFine += ${P(n[e])} * fmTap.x;`, `fmCoarse += ${P(r[e])} * fmTap.y;`);
+		i.push(t ? `fmTap = vec2(${a}.r);` : `fmTap = ${a}.rg;`), i.push(`fmFine += ${N(n[e])} * fmTap.x;`, `fmCoarse += ${N(r[e])} * fmTap.y;`);
 	}
 	return i.push("c = vec3(fmFine, fmCoarse, 0.0);"), i.join("\n");
 }
 function se() {
-	return `vec2 fmDx = vec2(uTexel.x, 0.0) * (fmTexelsPerRef() * ${P(1)});
-vec2 fmDy = vec2(0.0, uTexel.y) * (fmTexelsPerRef() * ${P(1)});
+	return `vec2 fmDx = vec2(uTexel.x, 0.0) * (fmTexelsPerRef() * ${N(1)});
+vec2 fmDy = vec2(0.0, uTexel.y) * (fmTexelsPerRef() * ${N(1)});
 vec2 fmGx = 0.5 * (readPrev(vUv + fmDx).rg - readPrev(vUv - fmDx).rg);
 vec2 fmGy = 0.5 * (readPrev(vUv + fmDy).rg - readPrev(vUv - fmDy).rg);
 float fmFine2 = fmGx.x * fmGx.x + fmGy.x * fmGy.x;
 float fmCoarse2 = fmGx.y * fmGx.y + fmGy.y * fmGy.y;
 float fmR2 = fmFine2 / max(fmCoarse2, 1e-20);
 float fmWeight = smoothstep(${o}, 2.0 * ${o}, sqrt(fmCoarse2))
-  * smoothstep(${a} * ${P(1 - f)}, ${a} * ${P(1 + f)}, fmR2)
-  * (1.0 - smoothstep(${P(y)}, ${P(y * ne)}, fmR2));
+  * smoothstep(${a} * ${N(1 - p)}, ${a} * ${N(1 + p)}, fmR2)
+  * (1.0 - smoothstep(${N(y)}, ${N(y * te)}, fmR2));
 c = vec3(fmWeight, fmWeight, 0.0);`;
 }
 function L(e) {
-	let t = x(4, 1, 12), n = [`vec2 fmStep = ${e === "x" ? "vec2(uTexel.x, 0.0)" : "vec2(0.0, uTexel.y)"} * (fmTexelsPerRef() * ${P(1)});`, "float fmSpread = 0.0;"];
-	for (let e = 0; e < t.length; e++) n.push(`fmSpread += ${P(t[e])} * readPrev(vUv + ${F(e, 12)} * fmStep).g;`);
+	let t = x(4, 1, 12), n = [`vec2 fmStep = ${e === "x" ? "vec2(uTexel.x, 0.0)" : "vec2(0.0, uTexel.y)"} * (fmTexelsPerRef() * ${N(1)});`, "float fmSpread = 0.0;"];
+	for (let e = 0; e < t.length; e++) n.push(`fmSpread += ${N(t[e])} * readPrev(vUv + ${F(e, 12)} * fmStep).g;`);
 	return n.push("c = vec3(c.r, fmSpread, 0.0);"), n.join("\n");
 }
 var R = [
@@ -183,15 +183,15 @@ var R = [
 	1
 ].map((t) => [t, e]));
 function z(e = t) {
-	let n = c(e), r = R.map(([e, t]) => `  fmEdge = max(fmEdge, textureLod(${n}, srcUv + fmFoot * vec2(${P(e)}, ${P(t)}), 0.0).r);`);
+	let n = c(e), r = R.map(([e, t]) => `  fmEdge = max(fmEdge, textureLod(${n}, srcUv + fmFoot * vec2(${N(e)}, ${N(t)}), 0.0).r);`);
 	return [
-		`if (${i}.a > ${P(.5)}) {`,
+		`if (${i}.a > ${N(.5)}) {`,
 		"  vec2 fmFoot = fwidth(srcUv) * (1.0 / 3.0);",
 		"  float fmEdge = 0.0;",
 		...r,
-		`  float fmAlpha = ${i}.a > ${P(1.5)}`,
+		`  float fmAlpha = ${i}.a > ${N(1.5)}`,
 		"    ? clamp(fmEdge, 0.0, 1.0)",
-		`    : ${P(ee)} * smoothstep(${P(d[0])}, ${P(d[1])}, textureLod(${n}, srcUv, 0.0).g);`,
+		`    : ${N(d)} * smoothstep(${N(f[0])}, ${N(f[1])}, textureLod(${n}, srcUv, 0.0).g);`,
 		`  if (fmAlpha > 0.0) c = mix(c, ${i}.rgb, fmAlpha);`,
 		"}"
 	].join("\n");
@@ -200,7 +200,7 @@ function z(e = t) {
 //#region src/stage.ts
 var B = 1e3;
 function V(e = l, n = t) {
-	let r = ae(e), s = (e, t = {}) => ({
+	let r = P(e), s = (e, t = {}) => ({
 		glsl: e,
 		helpers: r,
 		...t
@@ -285,13 +285,13 @@ function Z() {
 function ue() {
 	K = "null", U = j.stores.create((e, t) => ({
 		on: !1,
-		prefs: k(j.settings),
+		prefs: O(j.settings),
 		toggle: () => e({ on: !t().on })
 	}));
 	let e = U;
 	W = [
 		e.subscribe(q),
-		j.settings.onChange(() => e.setState({ prefs: k(j.settings) })),
+		j.settings.onChange(() => e.setState({ prefs: O(j.settings) })),
 		j.stores.useDevelopStore.subscribe((t, n) => {
 			t.photoId !== n.photoId && (e.getState().on && q(), Z());
 		}),
@@ -314,34 +314,34 @@ function Q() {
 //#region src/Toolbar.tsx
 var fe = 8;
 function pe() {
-	let { Field: e, SegmentedControl: t, Select: n, Stack: r } = j.ui, { Slider: i } = j.components, a = G()((e) => e.prefs);
+	let { Field: e, SegmentedControl: t, Select: n, Stack: r } = j.ui, { Slider: i } = j.components, a = G()((e) => e.prefs), o = j.i18n.useT();
 	return /* @__PURE__ */ A.createElement(r, { gap: 8 }, /* @__PURE__ */ A.createElement(i, {
-		label: "Sensitivity",
+		label: o("Sensitivity"),
 		value: a.sensitivity,
 		min: 0,
 		max: 100,
 		step: 1,
 		defaultValue: 40,
-		onChange: (e) => j.settings.set(C.sensitivity, O(e))
-	}), /* @__PURE__ */ A.createElement(e, { label: "Style" }, /* @__PURE__ */ A.createElement(t, {
+		onChange: (e) => j.settings.set(C.sensitivity, D(e))
+	}), /* @__PURE__ */ A.createElement(e, { label: o("Style") }, /* @__PURE__ */ A.createElement(t, {
 		value: a.style,
 		onChange: (e) => j.settings.set(C.style, e),
 		options: Object.keys(T).map((e) => ({
 			value: e,
-			label: T[e]
+			label: o(T[e])
 		}))
-	})), /* @__PURE__ */ A.createElement(e, { label: "Colour" }, /* @__PURE__ */ A.createElement(n, {
+	})), /* @__PURE__ */ A.createElement(e, { label: o("Colour") }, /* @__PURE__ */ A.createElement(n, {
 		value: a.colour,
-		ariaLabel: "Highlight colour",
+		ariaLabel: o("Highlight colour"),
 		onChange: (e) => j.settings.set(C.colour, e),
 		options: Object.keys(S).map((e) => ({
 			value: e,
-			label: S[e].label
+			label: o(S[e].label)
 		}))
 	})));
 }
 function me() {
-	let e = G(), t = e((e) => e.on), r = e((e) => e.toggle), [i, a] = A.useState(!1), o = A.useCallback(() => a(!1), []), s = A.useRef(null), { StatusButton: c } = j.ui, { Popover: l } = j.components, u = j.keybindings.getBinding(n);
+	let e = G(), t = e((e) => e.on), r = e((e) => e.toggle), [i, a] = A.useState(!1), o = A.useCallback(() => a(!1), []), s = A.useRef(null), { StatusButton: c } = j.ui, { Popover: l } = j.components, u = j.keybindings.getBinding(n), d = j.i18n.useT();
 	return /* @__PURE__ */ A.createElement("span", {
 		ref: s,
 		style: {
@@ -352,17 +352,17 @@ function me() {
 	}, /* @__PURE__ */ A.createElement(c, {
 		pressed: t,
 		onClick: r,
-		"aria-label": "Toggle focus mask",
-		title: `Focus mask${u ? ` (${u})` : ""}: highlight what is in sharp focus`
-	}, "Focus"), /* @__PURE__ */ A.createElement(c, {
+		"aria-label": d("Toggle focus mask"),
+		title: u ? d("Focus mask ({combo}): highlight what is in sharp focus", { combo: u }) : d("Focus mask: highlight what is in sharp focus")
+	}, d("Focus")), /* @__PURE__ */ A.createElement(c, {
 		expanded: i,
 		onClick: () => a(!i),
-		"aria-label": "Focus mask options",
-		title: "Focus mask options"
+		"aria-label": d("Focus mask options"),
+		title: d("Focus mask options")
 	}, "▾"), /* @__PURE__ */ A.createElement(l, {
 		open: i,
 		onClose: o,
-		ariaLabel: "Focus mask options",
+		ariaLabel: d("Focus mask options"),
 		anchor: s,
 		placement: "top-end",
 		width: 232
@@ -372,7 +372,7 @@ function me() {
 //#region src/index.tsx
 var $ = null;
 function he(e) {
-	M(e), ue(), $ = e, e.registerProcessingStage(V()), e.registerSlot({
+	ae(e), ue(), $ = e, e.registerProcessingStage(V()), e.registerSlot({
 		id: r,
 		slot: "develop-toolbar",
 		component: me
@@ -386,7 +386,7 @@ function he(e) {
 		}
 	}), e.registerSettings({
 		title: "Focus Mask",
-		fields: ie,
+		fields: k,
 		keywords: [
 			"focus",
 			"peaking",

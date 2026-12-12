@@ -1,0 +1,21 @@
+{
+  "Focus Mask": "Fokusmaske",
+  "Focus mask": "Fokusmaske",
+  "Sensitivity": "Empfindlichkeit",
+  "Higher lets slightly soft detail count as in focus.": "Höhere Werte lassen leicht weiche Details als scharf gelten.",
+  "Style": "Stil",
+  "Tint": "Einfärbung",
+  "Edges": "Kanten",
+  "Colour": "Farbe",
+  "Green": "Grün",
+  "Red": "Rot",
+  "Yellow": "Gelb",
+  "Cyan": "Cyan",
+  "White": "Weiß",
+  "Highlight colour": "Hervorhebungsfarbe",
+  "Toggle focus mask": "Fokusmaske ein- oder ausblenden",
+  "Focus mask ({combo}): highlight what is in sharp focus": "Fokusmaske ({combo}): scharfe Bereiche hervorheben",
+  "Focus mask: highlight what is in sharp focus": "Fokusmaske: scharfe Bereiche hervorheben",
+  "Focus": "Fokus",
+  "Focus mask options": "Optionen der Fokusmaske"
+}

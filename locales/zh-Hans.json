@@ -1,0 +1,21 @@
+{
+  "Focus Mask": "对焦蒙版",
+  "Focus mask": "对焦蒙版",
+  "Sensitivity": "灵敏度",
+  "Higher lets slightly soft detail count as in focus.": "数值越高，略微柔和的细节也算作合焦。",
+  "Style": "样式",
+  "Tint": "着色",
+  "Edges": "边缘",
+  "Colour": "颜色",
+  "Green": "绿色",
+  "Red": "红色",
+  "Yellow": "黄色",
+  "Cyan": "青色",
+  "White": "白色",
+  "Highlight colour": "高亮颜色",
+  "Toggle focus mask": "切换对焦蒙版",
+  "Focus mask ({combo}): highlight what is in sharp focus": "对焦蒙版（{combo}）：高亮显示清晰对焦的部分",
+  "Focus mask: highlight what is in sharp focus": "对焦蒙版：高亮显示清晰对焦的部分",
+  "Focus": "对焦",
+  "Focus mask options": "对焦蒙版选项"
+}
